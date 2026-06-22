@@ -1,0 +1,48 @@
+name: "Mental Omega"
+game_slug: mental-omega
+version: "Manual Setup ZH-CN v2626.06.23"
+slug: mo-zhcn-manual
+runner: wine
+
+script:
+  files:
+    - mo_client: >-
+        N/A:
+            STEP 1：回到上一页复制路径（例如 ~/Games/Mental Omega）
+            (注意：上一页路径必须是你心灵终结游戏根目录，若你没有选则需要先把游戏目录选好(游戏解压/安装的地方)
+            STEP 2：在此对话框的路径栏粘贴路径
+            STEP 3：在Select a file（路径栏旁边的三点）中选择 MentalOmegaClient.exe ，
+            (或者在本路径栏中直接补上"/MentalOmegaClient.exe")
+
+    - cnc_ddraw_zip: >-
+        N/A:
+            cnc-ddraw
+            下载地址：https://github.com/FunkyFr3sh/cnc-ddraw/releases/latest/download/cnc-ddraw.zip
+            使用方法见https://bbs.deepin.org.cn/post/298960
+            本安装器目前仅将压缩包解压到游戏根目录下的cnc_ddraw内
+
+
+  game:
+    exe: $GAMEDIR/MentalOmegaClient.exe
+    working_dir: $GAMEDIR
+    prefix: $GAMEDIR/pfx
+
+  installer:
+    - chmodx: $GAMEDIR/MentalOmegaClient.exe
+
+    - task:
+        name: create_prefix
+        arch: win32
+        prefix: $GAMEDIR/pfx
+
+    - extract:
+        file: cnc_ddraw_zip
+        dst: $GAMEDIR/cnc_ddraw
+
+    - task:
+        name: wineexec
+        description: "cnc-ddraw 配置面板即将打开 —— 请根据https://bbs.deepin.org.cn/post/298960的使用方法配置"
+        executable: $GAMEDIR/cnc_ddraw/cnc-ddraw config.exe
+        working_dir: $GAMEDIR/cnc_ddraw
+        prefix: $GAMEDIR/pfx
+        arch: win32
